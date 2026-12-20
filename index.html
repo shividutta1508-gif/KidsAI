@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KidsAI - Learn. Play. Explore.</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #090b13;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  background: #111522;
+  border-bottom: 1px solid #252b40;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #70a5ff;
+}
+
+.tag {
+  color: #aaa;
+  font-size: 12px;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 25px 15px;
+}
+
+.hero {
+  text-align: center;
+  padding: 25px 5px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.hero span {
+  color: #70a5ff;
+}
+
+.hero p {
+  color: #a5a9b7;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.category {
+  background: #171d2c;
+  color: white;
+  border: 1px solid #29334b;
+  border-radius: 12px;
+  padding: 15px 5px;
+  cursor: pointer;
+}
+
+.category:hover {
+  border-color: #70a5ff;
+  background: #202b43;
+}
+
+.chat {
+  background: #111522;
+  border: 1px solid #252b40;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.chat-title {
+  padding: 17px;
+  border-bottom: 1px solid #252b40;
+  font-weight: bold;
+}
+
+.messages {
+  height: 340px;
+  overflow-y: auto;
+  padding: 18px;
+}
+
+.message {
+  padding: 12px 15px;
+  margin: 10px 0;
+  border-radius: 12px;
+  max-width: 85%;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.bot {
+  background: #202a40;
+  color: #e8edff;
+}
+
+.user {
+  background: #315da8;
+  margin-left: auto;
+}
+
+.input-area {
+  display: flex;
+  padding: 12px;
+  gap: 8px;
+  border-top: 1px solid #252b40;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #343e56;
+  background: #090e1b;
+  color: white;
+  outline: none;
+}
+
+button.send {
+  background: #568df0;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  padding: 25px;
+}
+
+@media(max-width:550px) {
+  .categories {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .hero h1 {
+    font-size: 29px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ KidsAI</div>
+  <div class="tag">A safer space to explore</div>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>Welcome to <span>KidsAI</span></h1>
+  <p>Learn. Play. Explore. Discover something new!</p>
+</section>
+
+<div class="categories">
+  <button class="category" onclick="ask('Help me study')">📚<br>Study</button>
+  <button class="category" onclick="ask('Tell me about gaming')">🎮<br>Gaming</button>
+  <button class="category" onclick="ask('Tell me about sports')">⚽<br>Sports</button>
+  <button class="category" onclick="ask('Tell me a cool fact')">🧠<br>Facts</button>
+  <button class="category" onclick="ask('Give me a creative idea')">🎨<br>Creative</button>
+</div>
+
+<section class="chat">
+
+<div class="chat-title">✦ KidsAI Assistant</div>
+
+<div class="messages" id="messages">
+  <div class="message bot">
+    Hey! Welcome to KidsAI.
+
+    I'm your learning and discovery assistant.
+
+    What would you like to explore today?
+  </div>
+</div>
+
+<div class="input-area">
+  <input id="question" type="text"
+  placeholder="Ask KidsAI anything..."
+  maxlength="300"
+  onkeydown="if(event.key==='Enter') send()">
+
+  <button class="send" onclick="send()">Send</button>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+  KidsAI © 2026 | Built for curious young minds.
+  <br><br>
+  Be kind. Stay curious. Never share personal information.
+</footer>
+
+<script>
+
+const messages = document.getElementById("messages");
+const input = document.getElementById("question");
+
+function addMessage(text, type) {
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function ask(text) {
+  input.value = text;
+  send();
+}
+
+function getAnswer(q) {
+
+  q = q.toLowerCase();
+
+  if (q.includes("hello") || q.includes("hi")) {
+    return "Hey! Welcome to KidsAI. What would you like to learn today?";
+  }
+
+  if (q.includes("study") || q.includes("homework")) {
+    return "Let's study! 📚\n\nI can help with:\n• Mathematics\n• Science\n• English\n• History\n• Geography\n\nTell me your topic!";
+  }
+
+  if (q.includes("math") || q.includes("calculate")) {
+    return "Mathematics time!\n\nTry this: What is 25 × 4?\n\nAnswer: 100.\n\nAsk me another maths question!";
+  }
+
+  if (q.includes("science")) {
+    return "Science fact! 🌍\n\nPlants use sunlight, water and carbon dioxide to make their own food. This process is called photosynthesis.";
+  }
+
+  if (q.includes("football") || q.includes("ronaldo") || q.includes("sports")) {
+    return "Sports zone! ⚽\n\nFootball is played by two teams of 11 players each.\n\nYou can ask me about football, cricket, basketball and other sports!";
+  }
+
+  if (q.includes("gaming") || q.includes("game")) {
+    return "Gaming zone! 🎮\n\nGaming can be a fun hobby!\n\nI can discuss game stories, gaming history, game facts and age-appropriate recommendations.";
+  }
+
+  if (q.includes("fact")) {
+    return "Amazing fact! 🧠\n\nOctopuses have three hearts!\n\nWant another interesting fact?";
+  }
+
+  if (q.includes("creative") || q.includes("story")) {
+    return "Creative zone! 🎨\n\nHere's an idea:\n\nCreate a story about a student who discovers a mysterious library full of books about the future!";
+  }
+
+  if (q.includes("quiz")) {
+    return "Quick quiz!\n\nWhich planet is known as the Red Planet?\n\nA. Venus\nB. Mars\nC. Jupiter\n\nAnswer: B. Mars!";
+  }
+
+  if (q.includes("help")) {
+    return "I'm here to help!\n\nTry asking about:\n• School subjects\n• Sports\n• Gaming\n• Interesting facts\n• Creative activities";
+  }
+
+  return "That's an interesting question!\n\nMy current version uses built-in answers, so I don't know everything yet.\n\nTry asking about study, gaming, sports, facts or creative activities.";
+}
+
+function send() {
+
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  if (/password|address|phone number|school name|private photo/i.test(text)) {
+    addMessage(text, "user");
+    addMessage(
+      "Please don't share private information online. Let's keep our conversation safe!",
+      "bot"
+    );
+    input.value = "";
+    return;
+  }
+
+  addMessage(text, "user");
+
+  const answer = getAnswer(text);
+
+  setTimeout(() => {
+    addMessage(answer, "bot");
+  }, 300);
+
+  input.value = "";
+}
+
+</script>
+
+</body>
+</html>
